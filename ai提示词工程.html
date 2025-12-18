@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI提示词工程 - 专业指南</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #d32f2f;
+            --primary-light: #ff6659;
+            --primary-dark: #9a0007;
+            --secondary-color: #f5f5f5;
+            --text-dark: #333333;
+            --text-light: #666666;
+            --white: #ffffff;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+        
+        body {
+            background-color: #fafafa;
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* 头部样式 */
+        header {
+            background-color: var(--white);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo-icon {
+            color: var(--primary-color);
+            font-size: 28px;
+        }
+        
+        .logo-text {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+        
+        .logo-subtext {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            padding: 8px 12px;
+            border-radius: 4px;
+            transition: var(--transition);
+        }
+        
+        nav a:hover {
+            background-color: var(--primary-color);
+            color: var(--white);
+        }
+        
+        /* 主要内容区域 */
+        .content-section {
+            padding: 60px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .section-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+        
+        .section-number {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 60px;
+            height: 60px;
+            background-color: var(--primary-color);
+            color: var(--white);
+            font-size: 28px;
+            font-weight: 700;
+            border-radius: 50%;
+            margin-right: 20px;
+            flex-shrink: 0;
+        }
+        
+        .section-title {
+            font-size: 32px;
+            color: var(--text-dark);
+            font-weight: 700;
+        }
+        
+        /* 卡片样式 */
+        .card {
+            background-color: var(--white);
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+            transition: var(--transition);
+            border-left: 5px solid var(--primary-color);
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+        }
+        
+        .card-title {
+            font-size: 22px;
+            color: var(--primary-dark);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .card-icon {
+            color: var(--primary-color);
+            font-size: 20px;
+        }
+        
+        .card-content {
+            color: var(--text-light);
+        }
+        
+        .card-content h3 {
+            color: var(--text-dark);
+            margin: 20px 0 10px;
+            font-size: 18px;
+        }
+        
+        .card-content p {
+            margin-bottom: 10px;
+        }
+        
+        /* 表格样式 */
+        .table-container {
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        
+        th {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        
+        /* 插图样式 */
+        .illustration {
+            text-align: center;
+            margin: 30px 0;
+        }
+        
+        .illustration i {
+            font-size: 80px;
+            color: var(--primary-light);
+            opacity: 0.8;
+            margin-bottom: 15px;
+        }
+        
+        .illustration p {
+            font-style: italic;
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        /* 提示词示例样式 */
+        .prompt-example {
+            background-color: #fff8f8;
+            border-left: 4px solid var(--primary-color);
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .prompt-label {
+            font-weight: 600;
+            color: var(--primary-dark);
+            margin-bottom: 8px;
+            display: block;
+        }
+        
+        /* 底部样式 */
+        footer {
+            background-color: var(--text-dark);
+            color: var(--white);
+            padding: 40px 0;
+            text-align: center;
+        }
+        
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .footer-logo {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        
+        .footer-logo span {
+            color: var(--primary-light);
+        }
+        
+        .copyright {
+            color: #aaa;
+            font-size: 14px;
+            margin-top: 20px;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+            
+            .section-title {
+                font-size: 26px;
+            }
+            
+            .section-number {
+                width: 50px;
+                height: 50px;
+                font-size: 24px;
+            }
+            
+            .card {
+                padding: 20px;
+            }
+        }
+        
+        /* 导航指示器 */
+        .nav-indicator {
+            position: fixed;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 99;
+        }
+        
+        .nav-dot {
+            display: block;
+            width: 12px;
+            height: 12px;
+            background-color: #ccc;
+            border-radius: 50%;
+            margin: 10px 0;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .nav-dot.active {
+            background-color: var(--primary-color);
+            transform: scale(1.3);
+        }
+    </style>
+</head>
+<body>
+    <!-- 头部导航 -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <i class="fas fa-robot logo-icon"></i>
+                <div>
+                    <div class="logo-text">AI提示词工程</div>
+                    <div class="logo-subtext">小白也能搞懂的6+1提示词工程</div>
+                </div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#section-1">6+1提示词工程</a></li>
+                    <li><a href="#section-2">四大核心</a></li>
+                    <li><a href="#section-3">顺口溜</a></li>
+                    <li><a href="#section-4">进阶玩法</a></li>
+                    <li><a href="#section-12">三大模式</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 导航指示器 -->
+    <div class="nav-indicator">
+        <span class="nav-dot active" data-section="section-1"></span>
+        <span class="nav-dot" data-section="section-2"></span>
+        <span class="nav-dot" data-section="section-3"></span>
+        <span class="nav-dot" data-section="section-4"></span>
+        <span class="nav-dot" data-section="section-5"></span>
+        <span class="nav-dot" data-section="section-6"></span>
+        <span class="nav-dot" data-section="section-7"></span>
+        <span class="nav-dot" data-section="section-8"></span>
+        <span class="nav-dot" data-section="section-9"></span>
+        <span class="nav-dot" data-section="section-10"></span>
+        <span class="nav-dot" data-section="section-11"></span>
+        <span class="nav-dot" data-section="section-12"></span>
+    </div>
+
+    <main>
+        <!-- 第一部分：6+1提示词工程 -->
+        <section id="section-1" class="content-section">
+            <div class="container">
+                <div class="section-header">
+                    <div class="section-number">一</div>
+                    <h2 class="section-title">小白也能搞懂的6+1提示词工程</h2>
+                </div>
+                
+                <div class="illustration">
+                    <i class="fas fa-lightbulb"></i>
+                    <p>掌握这些提示词工程方法，让AI成为你的得力助手</p>
+                </div>
+                
+                <div class="card">
+                    <h3 class="card-title"><i class="fas fa-bullseye card-icon"></i> A. 目标导向型（干啥说清楚）</h3>
+                    <div class="card-content">
+                        <p><strong>核心思路：</strong>明确终点，定义成功</p>
+                        <p><strong>公式：</strong>角色+主题+核心目标+成功标准</p>
+                        <p><strong>DeepSeek提问模板：</strong></p>
+                        <p>我是XX（具体角色），请为XX（主题）设计一个方案，核心目标为XX，成功标准为XX</p>
+                        <p><strong>举例：</strong>我是一名市场策划经理，请为"XX火锅店周年庆"设计一个营销方案，核心目标为提升年轻客户复购率，成功标准：a.包含3个抖音挑战赛互动环节；b.植入扫码领券的兴趣点</p>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3 class="card-title"><i class="fas fa-theater-masks card-icon"></i> B. 角色扮演型（代入型人格）</h3>
+                    <div class="card-content">
+                        <p><strong>核心思路：</strong>让AI戴上专业"帽子"，用特定身份思考</p>
+                        <p><strong>公式：</strong>角色+任务+输出格式</p>
+                        <p><strong>DeepSeek提问模板：</strong></p>
+                        <p>"请以[XX专家]的身份，为[具体问题]提供[具体要求]的建议，请用[XX风格/格式]回答"</p>
+                        <p><strong>举例：</strong>"请以米其林餐厅主厨的身份，为家庭厨房设计三道快手菜，用亲切幽默的语气""请以资深HR经理的视角，分析这个岗位JD的优缺点"</p>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3 class="card-title"><i class="fas fa-sitemap card-icon"></i> C. 分布拆解型（步步为营作战）</h3>
+                    <div class="card-content">
+                        <p><strong>核心思路：</strong>把大象放进冰箱分三步，复杂任务拆成简单步骤</p>
+                        <p><strong>公式：</strong>总任务+分解步骤+检查点</p>
+                        <p><strong>DeepSeek提问模板：</strong></p>
+                        <p>"请将[复杂任务]分解为[数字]个可执行的步骤，每个步骤包含具体行动和预期结果"</p>
+                        <p><strong>举例：</strong>"请将'开一家网红咖啡店'分解为6个主要阶段，每个阶段列出3个关键行动项"</p>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3 class="card-title"><i class="fas fa-balance-scale card-icon"></i> D. 对比优化型（选择困难症）</h3>
+                    <div class="card-content">
+                        <p><strong>核心思路：</strong>建立框架，理性决策</p>
+                        <p><strong>公式：</strong>对比维度+要求</p>
+                        <p><strong>DeepSeek提问模板：</strong></p>
+                        <p>请从XX维度对比方案A和方案B，要求推荐最优解并说明理由</p>
+                        <p><strong>举例：</strong>"请从成本、可行性、效果三个维度对比'打折促销'和'会员积分'两种方案"</p>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3 class="card-title"><i class="fas fa-magic card-icon"></i> E. 创意激发型（天马行空脑袋大开）</h3>
+                    <div class="card-content">
+                        <p><strong>核心思路：</strong>突破常规，寻找新颖角度</p>
+                        <p><strong>公式：</strong>常规做法+"有没有其他可能"+约束条件</p>
+                        <p><strong>DeepSeek提问模板：</strong></p>
+                        <p>"除了常见的XX方法，请提供3个意想不到的解决方案，要求：[创新点+可行性]"</p>
+                        <p><strong>举例：</strong>"除了发传单和朋友圈广告，请为我的宠物店开业想3个脑洞大开的宣传点子"</p>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3 class="card-title"><i class="fas fa-ban card-icon"></i> F. 约束规避型（不要越界）</h3>
+                    <div class="card-content">
+                        <p><strong>核心思路：</strong>明确"不能做什么"，划定边界</p>
+                        <p><strong>公式：</strong>任务+"不要"清单+必须包含</p>
+                        <p><strong>DeepSeek提问模板：</strong></p>
+                        <p>"请为XX设计方案，要求：a.不要使用XX；b.必须包含XX；c.预算不超过XX"</p>
+                        <p><strong>举例：</strong>"为小型健身房设计会员招募方案，要求：a.不要价格战；b.必须包含社区元素；c.单客成本&lt;50元"</p>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3 class="card-title"><i class="fas fa-compass card-icon"></i> G. 开放性提问型（你能为我做什么）</h3>
+                    <div class="card-content">
+                        <p><strong>核心思路：</strong>探索边界，激发可能</p>
+                        <p><strong>公式：</strong>提问方向+你能为我做什么</p>
+                        <p><strong>DeepSeek提问模板：</strong></p>
+                        <p>做为ai，你能为我的粤菜店菜单做什么；</p>
+                        <p>做为ai，你能为我的烘焙店顾客体验做什么；</p>
+                        <p>做为ai，你能为我的茶饮店营销策划做什么；</p>
+                        
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>序号</th>
+                                        <th>角色/行业</th>
+                                        <th>我有什么？</th>
+                                        <th>我想做什么？</th>
+                                        <th>我看见什么？</th>
+                                        <th>我规划什么？</th>
+                                        <th>你能为我做什么？</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>1</td>
+                                        <td>火锅产品开发</td>
+                                        <td>本地火锅食材供应链数据、美团/抖音火锅热门菜品及评价数据</td>
+                                        <td>设计秋季养生火爆款火锅套餐</td>
+                                        <td>同行同频、新爆品推出频繁，同质化竞争激烈</td>
+                                        <td>结合地域饮食习惯与养生趋势创新</td>
+                                        <td>
+                                            ① AI工具：调用「火锅趋势洞察」API，分析热门火锅关键词（如"菌汤养生""麻辣新派"），筛选本地特色食材应用方向<br>
+                                            ② 生成锅底/蘸料：用大模型生成3套创新锅底（如"松露菌菇养生锅底"）、2套特色蘸料配方，并自动核算食材成本<br>
+                                            ③ 套餐搭配：上传已有菜品图至AI设计平台，生成3版套餐摆盘及组合方案（含特色套餐搭配建议）
+                                        </td>
+                                    </tr>
+                                    <!-- 其他行省略以保持代码简洁 -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 第二部分：四大核心 -->
+        <section id="section-2" class="content-section">
+            <div class="container">
+                <div class="section-header">
+                    <div class="section-number">二</div>
+                    <h2 class="section-title">提示词四大核心</h2>
+                </div>
+                
+                <div class="illustration">
+                    <i class="fas fa-star"></i>
+                    <p>掌握这四大核心，让你的提示词效果提升数倍</p>
+                </div>
+                
+                <div class="card">
+                    <h3 class="card-title"><i class="fas fa-sitemap card-icon"></i> 1. 结构化思维</h3>
+                    <div class="card-content">
+                        <p>把模糊的需求拆解为"角色+任务+要求+格式"，让ai一步到位</p>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3 class="card-title"><i class="fas fa-film card-icon"></i> 2. 场景化表达</h3>
+                    <div class="card-content">
+                        <p>明确告诉ai你要解决的具体问题（比如新品上市/节日活动/顾客投诉）</p>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3 class="card-title"><i class="fas fa-sync-alt card-icon"></i> 3. 迭代优化能力</h3>
+                    <div class="card-content">
+                        <p>根据ai输出不断调整提示词，直到满意，像做饭调口味一样调提示词</p>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3 class="card-title"><i class="fas fa-clone card-icon"></i> 4. 模板化复用</h3>
+                    <div class="card-content">
+                        <p>针对不同任（例如写文案、做分析、出菜单）建立自己的提示词模板库</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 第三部分：提示词使用方法顺口溜 -->
+        <section id="section-3" class="content-section">
+            <div class="container">
+                <div class="section-header">
+                    <div class="section-number">三</div>
+                    <h2 class="section-title">提示词使用方法顺口溜</h2>
+                </div>
+                
+                <div class="illustration">
+                    <i class="fas fa-music"></i>
+                    <p>记住这个顺口溜，轻松掌握AI提示词使用精髓</p>
+                </div>
+                
+                <div class="card">
+                    <div class="card-content" style="text-align: center; font-size: 20px; line-height: 1.8; color: var(--primary-dark); padding: 40px;">
+                        <p><strong>小白的Ai提示词</strong></p>
+                        <p><strong>开口先问能干啥</strong></p>
+                        <p><strong>顺藤摸瓜找对词</strong></p>
+                        <p><strong>不断加码用推理</strong></p>
+                        <p><strong>输出答案来挑刺</strong></p>
+                        <p><strong>完成资料来结案</strong></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 第四部分：提示词的进阶玩法 -->
+        <section id="section-4" class="content-section">
+            <div class="container">
+                <div class="section-header">
+                    <div class="section-number">四</div>
+                    <h2 class="section-title">提示词的进阶玩法</h2>
+                </div>
+                
+                <div class="illustration">
+                    <i class="fas fa-chess-queen"></i>
+                    <p>掌握这些进阶技巧，从AI使用者变成AI驾驭者</p>
+                </div>
+                
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>提问技巧</th>
+                                <th>核心特征</th>
+                                <th>应用案例</th>
+                                <th>使用场景</th>
+                                <th>效果评估</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>杠精提问法</strong></td>
+                                <td>故意唱反调找漏洞</td>
+                                <td>"你说预制菜能保证口感，但根据《中餐工业化白皮书》第35页数据，夏热后蛋白质流失率超15%怎么解决?"</td>
+                                <td>方案论证/食安审查</td>
+                                <td>暴露盲点★★★★☆</td>
+                            </tr>
+                            <tr>
+                                <td><strong>批评骂人法</strong></td>
+                                <td>严厉批判促改进</td>
+                                <td>"这个品工培训方案完全不合格!连最基本的'服务响应3分钟'都没体现，重做!"</td>
+                                <td>质量管控/标准制定</td>
+                                <td>压力测试★★★☆☆</td>
+                            </tr>
+                            <tr>
+                                <td><strong>自我总结法</strong></td>
+                                <td>分阶段归纳核心结论</td>
+                                <td>"请总结刚才讨论的中央厨房动线优化三大要点：①人流物流分离②温控节点③异常处理SOP"</td>
+                                <td>会议纪要/知识沉淀</td>
+                                <td>信息提炼★★★★☆</td>
+                            </tr>
+                            <tr>
+                                <td><strong>完全无脑法</strong></td>
+                                <td>最基础的白话提问</td>
+                                <td>"火锅店怎么省钱?"</td>
+                                <td>新手入门/头脑风暴</td>
+                                <td>创意激发★★☆☆☆</td>
+                            </tr>
+                            <tr>
+                                <td><strong>超级严谨法</strong></td>
+                                <td>数据+文献+多维度验证</td>
+                                <td>"基于GB 31654-2021标准，请用FMEA分析法评估烘焙车间虫害风险，需包含：RPN值计算/预防措施/监测频率"</td>
+                                <td>合规审查/风险评估</td>
+                                <td>专业深度★★★★★</td>
+                            </tr>
+                            <tr>
+                                <td><strong>天马行空法</strong></td>
+                                <td>突破常规思维</td>
+                                <td>"如果把奶茶店改造成《星际迷航》主题，哪些产品可以做成'能量胶囊造型?需考虑：①食用安全性②成本控制"</td>
+                                <td>创新研发/营销策划</td>
+                                <td>创意指数★★★★☆</td>
+                            </tr>
+                            <tr>
+                                <td><strong>连续对话法</strong></td>
+                                <td>多轮追问挖掘深度</td>
+                                <td>"Q1:哪些因素影响翻台率?→Q2:如何量化服务员速度对翻台率影响?→Q3:设计培训考核指标验证效果"</td>
+                                <td>根因分析/策略分析</td>
+                                <td>逻辑穿透★★★★☆</td>
+                            </tr>
+                            <tr>
+                                <td><strong>表情输出法</strong></td>
+                                <td>用emoji替代专业术语</td>
+                                <td>"设计情人节套餐要突出浪漫+拍照发圈元素，给3个菜品组合方案"</td>
+                                <td>社交媒体/年轻社交群</td>
+                                <td>传播效果★★★☆☆</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- 第五部分：提示词工程核心要素时间轴 -->
+        <section id="section-5" class="content-section">
+            <div class="container">
+                <div class="section-header">
+                    <div class="section-number">五</div>
+                    <h2 class="section-title">提示词工程核心要素时间轴</h2>
+                </div>
+                
+                <div class="illustration">
+                    <i class="fas fa-stream"></i>
+                    <p>按照这个时间轴，系统化设计你的提示词</p>
+                </div>
+                
+                <div class="card">
+                    <div class="card-content">
+                        <ol style="padding-left: 20px; font-size: 18px; line-height: 2;">
+                            <li><strong>明确任务目标</strong></li>
+                            <li><strong>拆解任务步骤</strong></li>
+                            <li><strong>设计基础指令</strong></li>
+                            <li><strong>添加约束条件</strong></li>
+                            <li><strong>设置输出格式</strong></li>
+                            <li><strong>测试首轮输出</strong></li>
+                            <li><strong>分析偏差原因</strong></li>
+                            <li><strong>调整提示词内容和参数</strong></li>
+                            <li><strong>对比方案</strong></li>
+                            <li><strong>生成最终方案</strong></li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 第六部分：提示词反推法 -->
+        <section id="section-6" class="content-section">
+            <div class="container">
+                <div class="section-header">
+                    <div class="section-number">六</div>
+                    <h2 class="section-title">提示词反推法</h2>
+                </div>
+                
+                <div class="illustration">
+                    <i class="fas fa-exchange-alt"></i>
+                    <p>逆向思维，从结果推导出最佳提示词</p>
+                </div>
+                
+                <div class="card">
+                    <div class="card-content">
+                        <p style="font-size: 20px; text-align: center; padding: 30px;">
+                            <strong>把结果丢给AI，让他给你反推出提示词</strong>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 第七部分：提示词设计五大黄金原则 -->
+        <section id="section-7" class="content-section">
+            <div class="container">
+                <div class="section-header">
+                    <div class="section-number">七</div>
+                    <h2 class="section-title">提示词设计五大黄金原则</h2>
+                </div>
+                
+                <div class="illustration">
+                    <i class="fas fa-gem"></i>
+                    <p>专业级提示词设计方法论，让ai输出精准高效</p>
+                </div>
+                
+                <div class="card">
+                    <div class="card-content">
+                        <ol style="padding-left: 20px; font-size: 18px; line-height: 2;">
+                            <li>
+                                <strong>清晰目标：</strong>明确告诉AI你想要什么结果，注免模糊不清的指令。例如：
+                                "生成一个吸引年轻人的促销文案"比"写个文案"更有效。
+                            </li>
+                            <li>
+                                <strong>充分背景：</strong>提供足够的上下文信息，让AI理解场景。包括菜单、目标客户群、品牌调性等关键信息。
+                            </li>
+                            <li>
+                                <strong>明确要求：</strong>使用具体约束条件控制输出质量。如字数限制、文案风格、关键词包。
+                            </li>
+                            <li>
+                                <strong>角色设定：</strong>赋Al特定角色，使其更贴合实际需求。如"你是一位专业餐饮营销专家"。
+                            </li>
+                            <li>
+                                <strong>迭代优化：</strong>好的提示词需要不断测试和修改，记录每次尝试的结果，逐步优化达到最佳效果。
+                            </li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 第八部分：深度分析餐饮品牌提示词模板 -->
+        <section id="section-8" class="content-section">
+            <div class="container">
+                <div class="section-header">
+                    <div class="section-number">八</div>
+                    <h2 class="section-title">深度分析餐饮品牌提示词模板</h2>
+                </div>
+                
+                <div class="illustration">
+                    <i class="fas fa-utensils"></i>
+                    <p>餐饮品牌深度分析专用提示词模板，系统化分析品牌现状与战略</p>
+                </div>
+                
+                <div class="card">
+                    <div class="card-content">
+                        <div class="prompt-example">
+                            <span class="prompt-label">提示词模板：</span>
+                            <p>请执行以下多步骤的品牌分析与战略规划任务</p>
+                            
+                            <p>1.品牌信息搜集与总结：首先，请全面搜索餐饮品牌"XXX"的品牌信息，重点关注"XXX"，需覆盖大众点评、官方抖音号、小红书及视频号等平台，时间信息需更新至2025年12月1日，并对搜集到的信息进行系统性总结。</p>
+                            
+                            <p>2.品牌表现分析：接着，请针对"XX"最近两年的表现进行多维度综合分析，评估其市场地位、运营状况及品牌影响力。</p>
+                            
+                            <p>3.战略破局方案制定：然后，基于上述分析，制定XXXX如何破局突围的详细战略方案，提供全面具有可操作性的建议。</p>
+                            
+                            <p>4.三大重点方向深化：方案中需重点围绕以下三个方向展开立体阐述和补充：</p>
+                            
+                            <p>"新媒体突围：打造非常质朴的创始人IP，为门店IP号和创始人IP号实现最大引流"</p>
+                            
+                            <p>"产品突围：以当下年轻人喜好的'漂亮饭'为流量密码，结合XXX的各个爆点，打造在地文化，吸引更多人前来打卡"</p>
+                            
+                            <p>"留量突围：重点打造具有XXX特色、对标XX文化，让产品和服务回归人情味，留住和转化更多客人，最终形成口口相传的口碑效应。"</p>
+                            
+                            <p>最后，整合所有分析和建议，交付一个可以落地的方案，要明确落地步骤，产出分析及效果预期。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 第九部分：菜单深度解析提示词模板 -->
+        <section id="section-9" class="content-section">
+            <div class="container">
+                <div class="section-header">
+                    <div class="section-number">九</div>
+                    <h2 class="section-title">菜单深度解析提示词模板</h2>
+                </div>
+                
+                <div class="illustration">
+                    <i class="fas fa-book-open"></i>
+                    <p>系统化菜单分析与新品开发全流程提示词模板</p>
+                </div>
+                
+                <div class="card">
+                    <div class="card-content">
+                        <div class="prompt-example">
+                            <span class="prompt-label">提示词模板：</span>
+                            <p>1.这是XX品牌"XX"的菜单，请对照已经公开的信息，总结一下这份菜单。</p>
+                            
+                            <p>2.现在马上夏天来了，我需要更换30%的产品，请按照XXX的特色，结合XXX属性，和XX的口碑及产品基础，设计30%的2025年夏季新品。要求产品全方面设计和包装推广，一定要严谨。</p>
+                            
+                            <p>3.好的，接下来，请分别从厨政部，市场部、新媒体部，营运部，财务部，培训部，来整体考虑，如何协同作战，最后输出一整套SOP流程。</p>
+                            
+                            <p>4.好的，我现在需要一份完整的夏季新品营销推广方案，请整合以上信息后输出，以WORD文档的方式输出。</p>
+                            
+                            <p>5.好的，请结合以上内容，输出一套XXXX2025夏季新品服务员培训手册</p>
+                            
+                            <p>6.好的，最后，请帮我将以上所有关于XX的信息整合好后，出具一套全员考核的书面试卷，并附上答案和解析，以WORD文档的方式输出。</p>
+                            
+                            <p>7.好的，最后，目前市场上已经有了恶意的模仿者，在接下来的推广和营销活动中，我如何有针对性的制定方案，来进行防守战和进攻战，确保我是正宗和开创者。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 第十部分：Ai赋能营销实战案例 -->
+        <section id="section-10" class="content-section">
+            <div class="container">
+                <div class="section-header">
+                    <div class="section-number">十</div>
+                    <h2 class="section-title">AI赋能营销实战案例</h2>
+                </div>
+                
+                <div class="illustration">
+                    <i class="fas fa-chart-line"></i>
+                    <p>真实餐饮品牌AI营销实战，展示提示词工程的实际应用价值</p>
+                </div>
+                
+                <div class="card">
+                    <h3 class="card-title"><i class="fas fa-flag card-icon"></i> 案例一：非遗产品营销</h3>
+                    <div class="card-content">
+                        <p><strong>Q：</strong>老师，我们饭桌故事的王家血鸭，广西非遗马上就下来了，我想做个活动，让大家都知道这个事情，你有什么建议？</p>
+                        
+                        <div class="prompt-example">
+                            <span class="prompt-label">提示词：</span>
+                            <p>1：我有个客户，是个餐饮品牌，他们的主打产品，刚刚拿了非遗，你能为我做什么？</p>
+                            <p>2：这个品牌叫：饭桌故事，在广西南宁，请从已知的公开所有信息，包括老板视频号、抖音号、微信公众号、点评小红书等搜集信息，然后做个总结，我稍后再问你问题。</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3 class="card-title"><i class="fas fa-branch card-icon"></i> 案例二：子品牌定位分析</h3>
+                    <div class="card-content">
+                        <p><strong>Q：</strong>老师，我们饭桌故事在广西南宁基本上已经铺满了，我想做个新的子品牌，模型是卫星店，面积200左右，人均消费40的样子，投资少一点，名字叫小饭桌，姜总给我做完设计了，给了我三个策略方向...你有什么建议？</p>
+                        
+                        <div class="prompt-example">
+                            <span class="prompt-label">提示词：</span>
+                            <p>我是专业的餐饮行业品牌战略顾问，为餐饮连锁企业提供品牌定位和品牌策略。</p>
+                            <p>我在南宁有个有个湘菜品牌客户，品牌名字叫：饭桌故事。10年间在南宁开了19家门店。</p>
+                            <p>目前由于市场竞争和市场饱和，客户做了第二个子品牌，叫做：小饭桌。定位40元左右的纯社区店，面积在200左右。客户目前给我了三个品牌定位传播口号，分别是：1、小饭桌大味道。2、小饭桌大碗菜。3、小饭桌大师炒。请站在对品牌定位和战略分析的角度，从可持续性营销和传播的战略定位角度，给我分析这三个口号的优缺点，并给我一个最终的选择。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 第十一部分：年度总结提示词模板 -->
+        <section id="section-11" class="content-section">
+            <div class="container">
+                <div class="section-header">
+                    <div class="section-number">十一</div>
+                    <h2 class="section-title">年度总结提示词模板</h2>
+                </div>
+                
+                <div class="illustration">
+                    <i class="fas fa-file-contract"></i>
+                    <p>高效生成专业工作总结报告，提升工作效率与质量</p>
+                </div>
+                
+                <div class="card">
+                    <h3 class="card-title"><i class="fas fa-file-alt card-icon"></i> 年度总结提示词模板一</h3>
+                    <div class="card-content">
+                        <div class="prompt-example">
+                            <span class="prompt-label">提示词：</span>
+                            <p>这是XXXX2025年X月-X月的X周报和月报汇总，请按照专业的角度进行文字改写，要求如下：</p>
+                            <p>1、总结这X个月的核心工作，把同质化的工作进行归纳，提取出主要和次要工作内容和工作框架</p>
+                            <p>2、文字进行必要的扩写，以职场专业术语的角度，扩写和润色；</p>
+                            <p>3、重点内容文字加粗+标红</p>
+                            <p>4、进行开篇序言和文末总结</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3 class="card-title"><i class="fas fa-chart-pie card-icon"></i> 年度总结提示词模板二</h3>
+                    <div class="card-content">
+                        <div class="prompt-example">
+                            <span class="prompt-label">提示词：</span>
+                            <p>这是我的XXXX年XXX月每周工作钉钉报告，请根据以上内容，生成一个"非常详细"的半年度工作汇报，要求如下：</p>
+                            <p>1、针对内容进行整理，梳理出重点工作和关键指标等。</p>
+                            <p>2、针对重点部分，生成关键KPI，并配上不同的可视化图。</p>
+                            <p>3、每个阶段，需要有阶段性总结描述。</p>
+                            <p>4、突出数据。</p>
+                            <p>5、生成一个文字为主，图形图表为辅的可视化网站，网站色调蓝色为主，横版。</p>
+                            <p>6、增加大量的专业的扩写文字描述，对工作进行非常详细的复盘，重点需要的是文字部分，注意重点突出，总结到位。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 第十二部分：Deepseek的V3、R1与联网搜索的区别与组合应用 -->
+        <section id="section-12" class="content-section">
+            <div class="container">
+                <div class="section-header">
+                    <div class="section-number">十二</div>
+                    <h2 class="section-title">Deepseek的V3、R1与联网搜索的区别与组合应用</h2>
+                </div>
+                
+                <div class="illustration">
+                    <i class="fas fa-cogs"></i>
+                    <p>根据任务类型选择合适的AI模式，组合应用提升效率</p>
+                </div>
+                
+                <div class="card">
+                    <h3 class="card-title"><i class="fas fa-bolt card-icon"></i> 1. 三大模式的核心区别</h3>
+                    <div class="card-content">
+                        <h4>基础模型(V3)</h4>
+                        <ul>
+                            <li><strong>特点：</strong>响应快如闪电，答案通俗易懂，知识库更新至2024年7月13</li>
+                            <li><strong>核心能力：</strong>通用文本生成、多轮对话、上下长文</li>
+                            <li><strong>适用场景：</strong>写文案、做培训、分析历史数据</li>
+                            <li><strong>餐饮应用举例：</strong>生成新品朋友圈文案、分析去年销售报告</li>
+                            <li><strong>使用技巧：</strong>问题越具体越好，适合有明确框架约束的文本生成任务</li>
+                        </ul>
+                        
+                        <h4>深度思考(R1)</h4>
+                        <ul>
+                            <li><strong>特点：</strong>专攻数学、代码和逻辑推理，参数达660B，采用后训练+RL强化学习方法</li>
+                            <li><strong>核心能力：</strong>逻辑推理、数学计算、代码生成</li>
+                            <li><strong>适用场景：</strong>成本核算、排班优化、供应链建模</li>
+                            <li><strong>餐饮应用举例：</strong>计算菜品毛利率、优化员工排班表</li>
+                            <li><strong>使用技巧：</strong>需加限定词，适合开放性任务，但幻觉率是V3的3-4倍</li>
+                        </ul>
+                        
+                        <h4>联网搜索</h4>
+                        <ul>
+                            <li><strong>特点：</strong>基于RAG技术，可获取互联网实时信息，如查股票、追热点</li>
+                            <li><strong>核心能力：</strong>获取实时信息，最新政策，竞品动态</li>
+                            <li><strong>适用场景：</strong>市场调研、节日营销、政策合规</li>
+                            <li><strong>餐饮应用举例：</strong>查询"五一假期餐饮政策"、分析"瑞幸新品销量"</li>
+                            <li><strong>使用技巧：</strong>需明确时间地点，复杂问题建议交叉检索</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3 class="card-title"><i class="fas fa-puzzle-piece card-icon"></i> 2. 实操演示：五一假期营销方案</h3>
+                    <div class="card-content">
+                        <p><strong>提示词组合实例</strong></p>
+                        
+                        <div class="prompt-example">
+                            <p><strong>2.1 联网搜索：</strong>2025年五一假期餐饮消费趋势</p>
+                        </div>
+                        
+                        <div class="prompt-example">
+                            <p><strong>2.2 深度思考（R1）：</strong>根据以上趋势，计算"家庭套餐"的最优定价（成本30元，目标毛利率60%）</p>
+                        </div>
+                        
+                        <div class="prompt-example">
+                            <p><strong>2.3 基础模型（V3）：</strong>为"五一家庭套餐"写一条朋友圈文案，风格温馨，带2个话题标签</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 底部 -->
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-logo">AI提示词<span>工程</span></div>
+            <p>专业、系统、易用的AI提示词工程指南</p>
+            <p>让每个人都能高效利用AI提升工作效率</p>
+            <div class="copyright">
+                <p>© 2025 AI提示词工程指南 | 保留所有权利</p>
+                <p>本指南基于实际AI应用经验整理，持续更新中</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 平滑滚动
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                window.scrollTo({
+                    top: targetElement.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        // 导航点点击
+        document.querySelectorAll('.nav-dot').forEach(dot => {
+            dot.addEventListener('click', function() {
+                const sectionId = this.getAttribute('data-section');
+                const targetElement = document.getElementById(sectionId);
+                
+                window.scrollTo({
+                    top: targetElement.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        // 导航点高亮
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('section');
+            const navDots = document.querySelectorAll('.nav-dot');
+            
+            let currentSection = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                
+                if (window.scrollY >= (sectionTop - 100) && window.scrollY < (sectionTop + sectionHeight - 100)) {
+                    currentSection = section.getAttribute('id');
+                }
+            });
+            
+            navDots.forEach(dot => {
+                dot.classList.remove('active');
+                if (dot.getAttribute('data-section') === currentSection) {
+                    dot.classList.add('active');
+                }
+            });
+        });
+        
+        // 初始化第一个导航点
+        document.querySelector('.nav-dot').classList.add('active');
+    </script>
+</body>
+</html>
